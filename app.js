@@ -142,6 +142,8 @@
 
   // tabs
   function showView(v) {
+    if (v === "about") v = "walkthrough";
+    if (!["check", "replay", "draft", "walkthrough"].includes(v)) v = "check";
     document.querySelectorAll(".view").forEach(s => s.hidden = s.id !== "view-" + v);
     document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.view === v));
   }

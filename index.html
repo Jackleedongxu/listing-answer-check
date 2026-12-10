@@ -20,7 +20,7 @@
     <button class="tab active" data-view="check">问答体检</button>
     <button class="tab" data-view="replay">示例回答回放</button>
     <button class="tab" data-view="draft">改稿对照</button>
-    <button class="tab" data-view="about">方向与依据</button>
+    <button class="tab" data-view="walkthrough">演示顺序</button>
   </nav>
 </header>
 
@@ -28,7 +28,7 @@
   <div class="sample-bar">
     <span class="muted">示例商品</span>
     <div id="sample-list" class="pill-list"></div>
-    <span class="badge-demo">页面内所有商品、评论、AI 回答均为虚构示例</span>
+    <span class="badge-demo">Listing、事实、评论和 AI 回答均为虚构示例</span>
   </div>
 
   <!-- 问答体检 -->
@@ -63,6 +63,7 @@
 
       <section class="panel">
         <h2>4 · 体检结果</h2>
+        <p class="muted small">每条结果由写在页面里的规则给出，对照的是 Listing、事实库和评论。不是连到亚马逊，也不是调用大模型。</p>
         <div id="summary" class="summary"></div>
         <div id="results"></div>
         <div id="extra"></div>
@@ -115,59 +116,23 @@
     </div>
   </section>
 
-  <!-- 方向与依据 -->
-  <section id="view-about" class="view" hidden>
+  <!-- 演示顺序 -->
+  <section id="view-walkthrough" class="view" hidden>
     <div class="panel about">
-      <h2>这款产品的方向与依据</h2>
-      <div class="grid2">
-        <div class="box">
-          <h3>谁用</h3>
-          <p>亚马逊跨境卖家的运营，尤其是深圳这类卖家密集城市里的中小卖家和代运营团队。他们已经会写 Listing，但不知道买家用 AI 购物助手提问时，自己的 Listing 能不能被读懂、被正确转述。</p>
-        </div>
-        <div class="box">
-          <h3>解决什么</h3>
-          <p>买家越来越多地直接问 AI「这个会不会漏」「能不能放洗碗机」。AI 从 Listing、属性和评论里找答案再转述。Listing 如果是关键词堆出来的，或者写了没有依据的卖点，AI 要么答不上来，要么把没依据的话讲给买家。这个工具把「买家会问的问题」逐条对照 Listing、事实库和评论，标出「已回答」「只提到，不具体」「未回答」「与评论冲突」「宣称缺依据」「写清了条件」「已回应评论」。</p>
-        </div>
-      </div>
-
-      <h3>市场验证依据</h3>
-      <div class="table-wrap">
-        <table class="scope">
-          <thead><tr><th>依据</th><th>说明</th><th>来源</th></tr></thead>
-          <tbody>
-            <tr><td>买家侧：AI 购物助手已被大量使用</td><td>亚马逊 CEO 在 2026 年三季度财报电话会（2026-10-29）上说，过去 12 个月超过 4 亿名客户使用过 Alexa for Shopping（原 Rufus），交互量同比增长 570%。</td><td><a href="https://www.fool.com/earnings/call-transcripts/2026/10/30/amazon-amzn-q3-2026-earnings-call-transcript/" target="_blank" rel="noopener">财报电话会记录</a></td></tr>
-            <tr><td>卖家侧：已有按月收费的同类工具</td><td>ZonGuru 的 Helix 主打「按亚马逊 AI 和 A9 给 Listing 打分」，Helix Starter 约 124 美元/月（年付）。</td><td><a href="https://www.zonguru.com/helix" target="_blank" rel="noopener">ZonGuru Helix</a>、<a href="https://www.sellerstacked.co/reviews/zonguru" target="_blank" rel="noopener">价格评测</a></td></tr>
-            <tr><td>卖家侧：头部卖家工具已加入相关功能</td><td>Helium 10 付费套餐 99–359 美元/月，其 2026 年 AI Listing Builder 有 Rufus 模式。</td><td><a href="https://www.sellerstacked.co/blog/optimise-amazon-listings-rufus-ai" target="_blank" rel="noopener">Seller Stacked</a></td></tr>
-            <tr><td>上游方向：品牌在 AI 回答里的可见度</td><td>GEO 公司 Profound 的买家数据显示合同中位数约 3.6 万美元/年，G2 上有 1,133 条评价。</td><td><a href="https://nathanojaokomo.com/blog/profound-review" target="_blank" rel="noopener">Profound 评测</a></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="muted small">这些证据说明「卖家愿意为 Listing 和 AI 可见度相关的工具付费」，不代表本工具已经有用户或收入。</p>
-
-      <h3>国内用户在哪里</h3>
-      <ul class="flow">
-        <li>深圳：2026 年 12 月 10 日，出海网援引全球亚马逊卖家城市榜单，深圳以 10.2 万卖家位列全球城市榜首。<a href="https://www.cifnews.com/news/db09f238c5a0" target="_blank" rel="noopener">来源</a></li>
-        <li>渠道：深圳的跨境卖家线下活动（如雨果跨境等平台在深圳办的卖家大会）、深圳卖家交流群、跨境代运营公司。</li>
-        <li>第一步做法：拿卖家自己的一个 Listing，当场跑一遍体检，把「宣称缺依据」和「未回答」的问题给他看。</li>
-      </ul>
-
-      <h3>做了什么，砍掉了什么</h3>
-      <div class="table-wrap">
-        <table class="scope" style="table-layout:fixed"><colgroup><col style="width:110px"><col><col><col></colgroup>
-          <thead><tr><th></th><th>做了</th><th>砍掉</th><th>为什么砍</th></tr></thead>
-          <tbody>
-            <tr><td>检查方式</td><td>规则引擎逐条对照买家问题、Listing、事实库、评论</td><td>接入大模型自动判断</td><td>演示不依赖 API Key；每条判定的依据都写在页面上，能直接看出为什么这么判。</td></tr>
-            <tr><td>AI 回答</td><td>预先写好的示例回答回放</td><td>自动调用亚马逊或外部 AI 抓取回答</td><td>不碰平台接口，也不需要账号；回放用来说明「AI 会怎么转述」。</td></tr>
-            <tr><td>改稿</td><td>示例改稿，只用事实库里的信息</td><td>自动生成改稿</td><td>自动生成容易写出没有依据的卖点，这正是本产品要防的问题。</td></tr>
-            <tr><td>结果</td><td>逐条状态 + 依据 + 建议</td><td>总分、可见度百分比</td><td>问题是示例设计的，汇总成分数会让人误以为代表真实表现。</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <h2>运营怎么用</h2>
+      <p>要做的决定是：<b>买家去问亚马逊的 AI 购物助手之前，这条 Listing 能不能答上那个问题，写出去的卖点有没有依据。</b></p>
+      <h3>建议的演示顺序</h3>
+      <ol class="steps">
+        <li><a href="?sample=cup&amp;view=check">问答体检</a> — 折叠硅胶随行杯。左边是 Listing，中间是事实库、评论和买家会问的问题，右边逐条标出答没答上、卖点有没有依据。</li>
+        <li><a href="?sample=cup&amp;view=replay">示例回答回放</a> — 同一只杯子。预先写好的示例回答，看购物助手读完 Listing 和评论之后会怎么转述。</li>
+        <li><a href="?sample=cup&amp;view=draft">改稿对照</a> — 改前和示例改稿并排。改稿只用事实库里有的信息，再用同一套规则体检一遍。</li>
+      </ol>
+      <p>另一个示例是桌面空气净化器。同一套检查也可以用在它上面，从<a href="?sample=purifier&amp;view=check">问答体检</a>看起。</p>
     </div>
   </section>
 </main>
 
-<footer class="foot">示例数据均为虚构 · 所有内容只在本机浏览器中处理，不上传</footer>
+<footer class="foot">示例均为虚构 · 页面上的修改只在这台电脑的浏览器里进行，不会上传</footer>
 <script src="samples.js"></script>
 <script src="engine.js"></script>
 <script src="app.js"></script>
